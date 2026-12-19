@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data: https://sdam-site.sdamlab0.workers.dev; connect-src https://sdam-site.sdamlab0.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>사이트 관리 · SDAM Lab</title>
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<script src="theme.js?v=236e2d3a12"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="admin.css?v=b39b88d716">
+<script defer src="../site.config.js?v=205c211891"></script>
+<script defer src="../data.js?v=230e466aa8"></script>
+<script defer src="schema.js?v=9276767c41"></script>
+<script defer src="core.js?v=79f0325408"></script>
+<script defer src="auth.js?v=bfa1d54c3c"></script>
+<script defer src="forms.js?v=204ee60669"></script>
+<script defer src="edit.js?v=0441ca9e89"></script>
+<script defer src="manage.js?v=4f51d86302"></script>
+<script defer src="admin.js?v=8cff66efea"></script>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">본문으로 건너뛰기</a>
+<div id="app" class="app" aria-busy="true">
+  <div class="boot" role="status">
+    <img class="boot__mark" src="../brand/logo-mark.svg" alt="" width="40" height="40">
+    <p class="boot__text">사이트 관리 화면을 여는 중이에요…</p>
+  </div>
+</div>
+<div id="layers" class="layers"></div>
+<div id="toasts" class="toasts" role="status" aria-live="polite" aria-relevant="additions"></div>
+<div id="sr" class="vh" aria-live="polite" aria-atomic="true"></div>
+<noscript><p class="noscript">이 화면은 JavaScript를 켜야 쓸 수 있어요.</p></noscript>
+</body>
+</html>

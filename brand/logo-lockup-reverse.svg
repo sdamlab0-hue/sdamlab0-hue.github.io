@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1859 327" role="img" aria-label="SDAM Lab — Structures Design and Manufacturing Laboratory">
+  <title>SDAM Lab — Structures Design and Manufacturing Laboratory</title>
+  <!-- Horizontal lockup. The text is live <text> set in Pretendard: it renders exactly when this SVG is
+       inlined in a page that loads Pretendard (or opened directly in a browser, via the @import).
+       Inside <img> / CSS backgrounds external fonts are blocked, so the system font is used instead
+       (glyphs are pinned to their measured x positions, so the layout still holds).
+       For the website use the HTML component .sdam-lockup (brand.css, BRAND.md). -->
+  <style>
+    @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+    text { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  </style>
+  <path fill="#FFFFFF" d="M90 0H327V237H237V327H0V90H90Z"/>
+  <path fill="#EFB435" d="M126 36H291V201H237V90H126Z"/>
+  <path fill="#891539" d="M36 126H90V237H201V291H36Z"/>
+  <rect fill="#007A34" x="126" y="126" width="75" height="75"/>
+  <text fill="#FFFFFF" font-size="310.19" font-weight="700" x="389.53 581.81 783.95 1003.5 1274.23 1342.77 1509 1678.72" y="219.31">SDAM Lab</text>
+  <text fill="#FFFFFF" font-size="93.06" font-weight="600" x="396.31 467.08 538.77 609.69 688.09 767.38 839.06 874.03 951.62 1018.58 1089.36 1124.33 1196.3 1231.27 1325.36 1402.77 1481.91 1560.31 1625.33 1660.3 1726.02 1803.44" y="327">STRUCT DES &amp; MANUF LAB</text>
+</svg>

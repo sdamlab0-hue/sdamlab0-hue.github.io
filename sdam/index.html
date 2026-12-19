@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<script>
+/* SDAM theme, resolved before anything paints.
+   pref = ?theme=light|dark|auto (QA override for this load only, never stored)
+          || localStorage['sdam-theme'] || 'auto';   resolved = light | dark.
+   html[data-sdam-theme] is what the brand boot reads (black cover from the first paint in dark). */
+(function (h, q) {
+  var ok = { light: 1, dark: 1, auto: 1 }, pref = '', m = q.match(/[?&]theme=(light|dark|auto)(?:&|$)/);
+  if (m) pref = m[1];
+  if (!pref) { try { var s = localStorage.getItem('sdam-theme'); if (ok[s] === 1) pref = s; } catch (e) { /* storage blocked */ } }
+  if (!pref) pref = 'auto';
+  var dark = pref === 'dark' || (pref === 'auto' && !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches));
+  var t = dark ? 'dark' : 'light';
+  h.setAttribute('data-theme-pref', pref);
+  h.setAttribute('data-theme', t);
+  h.setAttribute('data-sdam-theme', t);
+  h.style.colorScheme = t;
+  var tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.setAttribute('content', dark ? '#000000' : '#ffffff');
+})(document.documentElement, location.search);
+</script>
+<title>SDAM Lab · 모빌리티구조설계생산연구실</title>
+<meta name="description" content="SDAM Lab (Structures Design and Manufacturing Laboratory) · 전남대학교 미래모빌리티학과 모빌리티구조설계생산연구실">
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../brand/brand.css?v=1e248bb4e0">
+<link rel="stylesheet" href="../brand/boot.css?v=7470cbfba6">
+<script>(function(h,q){if(!/[?&](intro=0|static=1)(&|$)/.test(q)){h.classList.add('sdam-booting');setTimeout(function(){h.classList.remove('sdam-booting')},6000)}
+/* ?intro=0: no boot cover, so the header text waits for Pretendard instead of swapping fonts in view (app.js clears it; 1.5 s cap) */
+else if(!/[?&]static=1(&|$)/.test(q)&&document.fonts){h.classList.add('fonts-pending');setTimeout(function(){h.classList.remove('fonts-pending')},1500)}})(document.documentElement,location.search)</script>
+<link rel="stylesheet" href="style.css?v=48dce2aa0e">
+<script>
+/* mode flags (before first paint): ?static=1 -> QA mode, everything in its final state.
+   Otherwise entrances wait for the boot (cleared on sdam:boot-reveal, failsafe 7 s). */
+(function (h, q) {
+  h.classList.add('js');
+  if (/[?&]static=1(&|$)/.test(q)) { h.classList.add('qa-static'); return; }
+  h.classList.add('motion-pending');
+  setTimeout(function () { h.classList.remove('motion-pending'); }, 7000);
+})(document.documentElement, location.search);
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main" id="skip-link">본문 바로가기</a>
+
+<header class="gn" id="site-header">
+  <div class="gn__bg" aria-hidden="true"></div>
+  <div class="gn__bar wrap">
+    <a class="sdam-lockup" href="#/home" aria-label="SDAM Lab — Structures Design and Manufacturing Laboratory">
+      <svg class="sdam-lockup__mark" viewBox="0 0 327 327" aria-hidden="true" focusable="false">
+        <path class="sdam-lockup__frame" d="M90 0H327V237H237V327H0V90H90Z"/>
+        <path fill="#EFB435" d="M126 36H291V201H237V90H126Z"/>
+        <path fill="#891539" d="M36 126H90V237H201V291H36Z"/>
+        <rect fill="#007A34" x="126" y="126" width="75" height="75"/>
+      </svg>
+      <span class="sdam-lockup__text"><span class="sdam-lockup__name">SDAM Lab</span><span class="sdam-lockup__tag">Struct Des &amp; Manuf Lab</span></span>
+    </a>
+    <script>if (document.documentElement.getAttribute('data-theme') === 'dark') document.querySelector('#site-header .sdam-lockup').classList.add('sdam-lockup--reverse');</script>
+    <div class="gn__end">
+      <nav class="gn__nav nav-fade" aria-label="주 메뉴">
+        <ul class="gn__list" id="gn-list"></ul>
+        <span class="gn__ink" id="gn-ink" aria-hidden="true"></span>
+      </nav>
+      <div class="mode nav-fade" id="gn-mode"></div>
+      <button class="gn__burger nav-fade" id="gn-burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="메뉴 열기"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="gn__flyouts" id="gn-flyouts"></div>
+</header>
+<div class="gn-curtain" id="gn-curtain" aria-hidden="true"></div>
+<div class="mnav" id="mnav" hidden></div>
+
+<div class="ln-slot" id="ln-slot"></div>
+
+<main id="main" class="main" tabindex="-1"></main>
+
+<footer class="ft" id="site-footer"></footer>
+
+<noscript><p style="padding:40px;text-align:center">이 페이지는 JavaScript가 필요합니다.</p></noscript>
+
+<script src="../site.config.js?v=205c211891"></script>
+<script src="../data.js?v=230e466aa8"></script>
+<script src="live.js?v=5e828984c4"></script>
+<script src="app.js?v=ae09f1585e"></script>
+<script src="../brand/boot.js?v=9aa96b2208"></script>
+<script>
+/* With the intro the boot starts at once (its reveal ends live.js's wait). Without it (?intro=0) its reveal comes one
+   frame after the start, so it starts after the first page has been drawn: 'sdam:boot-reveal' always means "the page is there". */
+(function (w, h) {
+  function run() { SDAMBoot.run({ target: '#site-header .sdam-lockup' }); }
+  if (!h.classList.contains('sdam-booting') && w.SDAM_LIVE && !w.SDAM_LIVE_SETTLED) w.SDAM_LIVE.then(run, run); else run();
+})(window, document.documentElement);
+</script>
+</body>
+</html>

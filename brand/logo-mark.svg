@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 327 327" role="img" aria-label="SDAM Lab logo">
+  <!-- Geometry measured from the reference: two 237-unit squares offset by 90, 36-unit navy frames.
+       navy = union of both squares; yellow = top-right inner minus bottom-left square;
+       maroon = bottom-left inner minus top-right square; green = intersection of both inners. -->
+  <path fill="#003596" d="M90 0H327V237H237V327H0V90H90Z"/>
+  <path fill="#EFB435" d="M126 36H291V201H237V90H126Z"/>
+  <path fill="#891539" d="M36 126H90V237H201V291H36Z"/>
+  <rect fill="#007A34" x="126" y="126" width="75" height="75"/>
+</svg>

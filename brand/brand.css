@@ -1,0 +1,163 @@
+/*!
+ * SDAM Lab brand kit — brand.css v1.0
+ * Colors, type tokens, motion tokens and the horizontal lockup component.
+ *
+ * Load Pretendard BEFORE this file:
+ *   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+ * See BRAND.md for usage rules.
+ */
+
+:root {
+  /* ---- Brand colors (from the logo — never alter) ---------------------- */
+  --sdam-navy:   #003596;   /* frames, primary, headings on light */
+  --sdam-yellow: #EFB435;
+  --sdam-maroon: #891539;
+  --sdam-green:  #007A34;
+
+  /* ---- Topic color code ------------------------------------------------ */
+  --sdam-design:        var(--sdam-maroon);  /* Design for Mobility */
+  --sdam-manufacturing: var(--sdam-yellow);  /* Manufacturing for Mobility */
+  --sdam-mechanics:     var(--sdam-green);   /* Mechanics for Mobility */
+
+  /* ---- Neutrals (navy-tinted) ------------------------------------------ */
+  --sdam-ink:        #111827;  /* body text on light */
+  --sdam-ink-2:      #4B5563;  /* secondary text on light */
+  --sdam-ink-3:      #8A93A3;  /* tertiary / captions on light */
+  --sdam-line:       rgba(17, 24, 39, .10);  /* hairlines on light */
+  --sdam-paper:      #FFFFFF;
+  --sdam-paper-2:    #F4F6FA;  /* alternate section background */
+  --sdam-night:      #000000;  /* dark theme background */
+  --sdam-night-2:    #0D1118;  /* dark theme raised surface */
+  --sdam-snow:       #F2F4F8;  /* text on dark */
+  --sdam-snow-2:     #A7AFBD;  /* secondary text on dark */
+  --sdam-navy-on-dark: #7FA4FF; /* navy is too dark on black: use this for links/accents on dark */
+
+  /* ---- Type ------------------------------------------------------------- */
+  --sdam-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
+               "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --sdam-w-regular: 400;   /* body */
+  --sdam-w-medium: 500;    /* labels, nav */
+  --sdam-w-semibold: 600;  /* sub-heads, eyebrows */
+  --sdam-w-bold: 700;      /* headlines, big numbers */
+  --sdam-w-heavy: 800;     /* display */
+
+  /* ---- Motion ----------------------------------------------------------- */
+  --sdam-ease-out:    cubic-bezier(.16, 1, .3, 1);     /* reveals, entrances */
+  --sdam-ease-in-out: cubic-bezier(.65, 0, .35, 1);    /* moves between two states */
+  --sdam-ease-glide:  cubic-bezier(.62, 0, .18, 1);    /* the logo glide used by the boot */
+  --sdam-spring:      cubic-bezier(.34, 1.36, .64, 1); /* small overshoot (fallback) */
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    /* damped spring (zeta 0.7): ~4.6% overshoot, settles cleanly */
+    --sdam-spring: linear(0, .0574, .1911, .3562, .5225, .672, .7957, .891, .9593, 1.0043,
+      1.0306, 1.0431, 1.046, 1.0428, 1.0364, 1.0288, 1.0212, 1.0144, 1.0089, 1.0046,
+      1.0016, .9996, .9985, .998, 1);
+  }
+}
+
+/* ---- Optional type helpers (use if you like; the rules matter more) ---- */
+.sdam-type {
+  font-family: var(--sdam-font);
+  font-weight: var(--sdam-w-regular);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.sdam-display  { font-weight: var(--sdam-w-heavy); letter-spacing: -.035em; line-height: 1.04; }
+.sdam-headline { font-weight: var(--sdam-w-bold);  letter-spacing: -.025em; line-height: 1.12; }
+.sdam-subhead  { font-weight: var(--sdam-w-semibold); letter-spacing: -.012em; line-height: 1.3; }
+.sdam-eyebrow  { font-weight: var(--sdam-w-semibold); letter-spacing: .08em; text-transform: uppercase; font-size: .8125rem; }
+.sdam-body     { font-weight: var(--sdam-w-regular); letter-spacing: 0; line-height: 1.7; }
+/* Bold + regular contrast inside one headline — the regular part drops to 400, <b> stays heavy:
+   <h1 class="sdam-display"><b>SDAM Lab</b> for Mobility</h1> */
+.sdam-display:has(> b), .sdam-headline:has(> b) { font-weight: var(--sdam-w-regular); }
+.sdam-display b  { font-weight: var(--sdam-w-heavy); }
+.sdam-headline b { font-weight: var(--sdam-w-bold); }
+
+/* =========================================================================
+   LOCKUP — mark on the left, two-line wordmark on the right.
+   Everything is a multiple of --mark (the mark's height), so the lockup is
+   geometrically identical at every size (the boot intro relies on this).
+     line 1  "SDAM Lab"                Pretendard 700, -0.01em, 0.9486 x mark
+     line 2  "STRUCT DES & MANUF LAB"  Pretendard 600, +0.138em, 0.30 x line 1
+     cap-top of line 1 = top of mark, baseline of line 2 = bottom of mark,
+     both lines share the same ink width (as in the original logo),
+     ink gap between mark and text = 0.22 x mark.
+   ========================================================================= */
+.sdam-lockup {
+  --mark: 32px;
+  --sdam-lockup-ink: var(--sdam-navy);
+  --sdam-lockup-frame: var(--sdam-navy);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--mark) * .212);
+  font-family: var(--sdam-font);
+  line-height: 1;
+  color: var(--sdam-lockup-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.sdam-lockup:hover, .sdam-lockup:focus, .sdam-lockup:active, .sdam-lockup:visited {
+  color: var(--sdam-lockup-ink);
+  text-decoration: none;
+}
+.sdam-lockup:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: calc(var(--mark) * .18);
+  border-radius: 4px;
+}
+.sdam-lockup--reverse {             /* on dark backgrounds */
+  --sdam-lockup-ink: #FFFFFF;
+  --sdam-lockup-frame: #FFFFFF;
+}
+.sdam-lockup__mark {
+  display: block;
+  flex: none;
+  width: var(--mark);
+  height: var(--mark);
+  overflow: visible;
+}
+.sdam-lockup__frame { fill: var(--sdam-lockup-frame); }
+.sdam-lockup__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: var(--mark);
+  color: var(--sdam-lockup-ink);
+}
+.sdam-lockup__name,
+.sdam-lockup__tag {
+  display: block;
+  line-height: 1;
+  font-kerning: normal;
+  font-synthesis: none;
+}
+.sdam-lockup__name {
+  font-size: calc(var(--mark) * .9486);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  /* trim the line box to cap-top..baseline (Pretendard: cap .7075em, baseline .855em at
+     line-height 1); pull left so its ink aligns with line 2 */
+  margin: -.1475em 0 -.145em -.0219em;
+}
+.sdam-lockup__tag {
+  font-size: calc(var(--mark) * .2846);   /* 0.30 x line 1 */
+  font-weight: 600;
+  letter-spacing: .138em;                  /* makes its ink exactly as wide as line 1 */
+  text-transform: uppercase;
+  /* trim to cap-top..baseline; cancel the trailing letter-space */
+  margin: -.1475em -.138em -.145em 0;
+}
+@supports (text-box: trim-both cap alphabetic) {
+  .sdam-lockup__name,
+  .sdam-lockup__tag { text-box: trim-both cap alphabetic; margin-top: 0; margin-bottom: 0; }
+}

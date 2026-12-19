@@ -1,0 +1,173 @@
+/*!
+ * SDAM Lab brand kit — boot.css v1.0.1  (pair with boot.js; needs brand.css)
+ * The "device boot" intro: the mark assembles, powers on, loads, forms the
+ * horizontal lockup and flies into the header lockup.
+ */
+
+/* ------------------------------------------------------------------------
+   1. First-paint cover.
+   The inline gate script in <head> adds html.sdam-booting, so the page is
+   covered from the very first paint and never flashes before the intro.
+   Dark pages: <html data-sdam-theme="dark">  (cover = #000).
+   ------------------------------------------------------------------------ */
+html { --sdam-boot-bg: #FFFFFF; }
+html[data-sdam-theme="dark"] { --sdam-boot-bg: #000000; }
+
+html.sdam-booting body::before {
+  content: "";
+  position: fixed;
+  /* past the top and bottom of the screen: a phone's sliding toolbar or see-through bottom bar never shows the page */
+  inset: -100vh 0;
+  z-index: 2147483646;
+  background: var(--sdam-boot-bg);
+  /* failsafe: if boot.js never runs, the page still appears */
+  animation: sdam-boot-failsafe .4s ease 6s forwards;
+}
+@keyframes sdam-boot-failsafe { to { opacity: 0; visibility: hidden; } }
+
+/* paint the root scrollbar in the cover color while covered (no layout shift) */
+html.sdam-booting,
+html.sdam-boot-cover { scrollbar-color: var(--sdam-boot-bg) var(--sdam-boot-bg); }
+
+/* The real header lockup stays invisible (but laid out) until the landing. */
+.sdam-boot-target { visibility: hidden !important; }
+.sdam-boot-instant,
+.sdam-boot-instant * { transition: none !important; }
+
+/* ------------------------------------------------------------------------
+   2. The overlay (built by boot.js, removed from the DOM when done)
+   ------------------------------------------------------------------------ */
+.sdam-boot {
+  --bg: #FFFFFF;
+  --fg: #003596;
+  --track: rgba(0, 53, 150, .12);
+  /* --vw/--vh = visual viewport, set by boot.js (falls back to the layout viewport) */
+  /* lockup mark size: fits 390px phones, 120px on desktop (lockup = 5.71 x mark) */
+  --m: clamp(40px, calc((var(--vw, 100vw) - 56px) / 5.71), 120px);
+  /* mark size while it assembles (it shrinks into the lockup afterwards) */
+  --ma: clamp(84px, calc(min(var(--vw, 100vw), var(--vh, 100vh)) * .11 + 40px), 144px);
+  --cy: 48%;                                   /* optical center of the stage */
+  --bar-w: clamp(140px, calc(var(--vw, 100vw) * .12), 172px);
+  --bar-gap: clamp(30px, calc(var(--ma) * .34), 52px);
+
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  overflow: hidden;
+  color: var(--fg);
+  cursor: default;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: var(--sdam-font, "Pretendard Variable", Pretendard, system-ui, sans-serif);
+}
+.sdam-boot--dark {
+  --bg: #000000;
+  --fg: #FFFFFF;
+  --track: rgba(255, 255, 255, .14);
+}
+.sdam-boot.is-revealing { pointer-events: none; }
+
+/* The cover under the overlay (built by boot.js next to it, removed with it): the intro's background. The overlay is
+   sized to the visible area when the intro starts; this reaches past the top and bottom of the screen, so the room a
+   phone's address bar or toolbar leaves when it slides away, and the strip behind a see-through bottom bar, show the
+   cover colour, not the page. boot.js dissolves it at the reveal (the frost in the overlay blurs the page through it).
+   Keep it an EMPTY box with a background only (no text, children, border or shadow): Safari on iPhone crops non-empty
+   fixed boxes to the viewport, and only an empty one is drawn behind the bottom bar (WebKit bug 253399). */
+.sdam-boot-under {
+  position: fixed;
+  inset: -100vh 0;
+  z-index: 2147483645;
+  background: #FFFFFF;
+  touch-action: none;
+}
+.sdam-boot-under--dark { background: #000000; }
+.sdam-boot-under.is-revealing { pointer-events: none; }
+
+.sdam-boot__bg,
+.sdam-boot__frost,
+.sdam-boot__fly { position: absolute; inset: 0; }
+/* The overlay keeps its own background until the reveal: the LED's mix-blend-mode: screen blends only with what is
+   painted inside the overlay, and on white it must stay invisible. At the reveal it switches off while the cover under
+   the overlay (.sdam-boot-under, same colour, still opaque) is still there, so the switch does not show and the cover
+   is the only layer that dissolves. */
+.sdam-boot__bg { background: var(--bg); }
+.sdam-boot.is-revealing .sdam-boot__bg { background: transparent; }
+.sdam-boot__frost {
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+}
+.sdam-boot__fly { transform-origin: 0 0; }
+
+/* the lockup the mark docks into — same .sdam-lockup component as the header */
+.sdam-boot .sdam-lockup {
+  --mark: var(--m);
+  --sdam-lockup-ink: var(--fg);
+  --sdam-lockup-frame: var(--fg);
+}
+.sdam-boot__lockup {
+  position: absolute;
+  left: calc(50% - var(--m) * 2.853);
+  top: calc(var(--cy) - var(--m) / 2);
+}
+.sdam-boot__slot { visibility: hidden; }
+.sdam-boot__text { clip-path: inset(0 100% 0 0); }   /* revealed by boot.js */
+.sdam-boot__text .sdam-lockup__name,
+.sdam-boot__text .sdam-lockup__tag { position: relative; }
+.sdam-boot__letters { position: absolute; left: 0; top: 0; }
+.sdam-boot__letters > span { position: absolute; left: 0; top: 0; white-space: pre; }
+
+/* the animated mark (layers stacked exactly like the static artwork) */
+.sdam-boot__mark {
+  position: absolute;
+  left: calc(50% - var(--ma) / 2);
+  top: calc(var(--cy) - var(--ma) / 2);
+  width: var(--ma);
+  height: var(--ma);
+}
+.sdam-boot__mark > svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sdam-boot__frame { fill: var(--fg); }
+.sdam-boot__part { opacity: 0; }     /* animations take over (fill: both) */
+.sdam-boot__full { opacity: 0; }     /* the original artwork, swapped in once assembled */
+.sdam-boot__led {                     /* sits exactly on the green square (126..201 of 327) */
+  position: absolute;
+  left: 38.53%;
+  top: 38.53%;
+  width: 22.94%;
+  height: 22.94%;
+  border-radius: 18%;
+  background: #2BE38A;
+  filter: blur(calc(var(--ma) * .055));
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* progress bar */
+.sdam-boot__bar {
+  position: absolute;
+  left: calc(50% - var(--bar-w) / 2);
+  top: calc(var(--cy) + var(--ma) / 2 + var(--bar-gap));
+  width: var(--bar-w);
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--track);
+  opacity: 0;
+}
+.sdam-boot__bar > i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
